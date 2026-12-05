@@ -11,3 +11,10 @@ test("home shows hero, CTA and featured content", async ({ page }) => {
   const sites = main.getByRole("region", { name: "Where we dive" });
   for (const s of site.diveSites.slice(0, 3)) await expect(sites.getByText(s.name, { exact: true })).toBeVisible();
 });
+
+test("home section headings line up on the left", async ({ page }) => {
+  await page.goto("/");
+  const a = await page.getByRole("heading", { name: "Popular courses" }).boundingBox();
+  const b = await page.getByRole("heading", { name: "Why divers choose us" }).boundingBox();
+  expect(Math.abs(a!.x - b!.x)).toBeLessThan(2);
+});

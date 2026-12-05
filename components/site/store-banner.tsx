@@ -1,6 +1,6 @@
 import type { Site } from "@/content/schema";
 
-// Shown only on the template's own demo. Delete `store` from content/site.ts
+// Shown only on the template's own demo. Leave `store: {}` in content/site.ts
 // (or leave `url` empty) and this banner disappears.
 export function StoreBanner({ store }: { store: Site["store"] }) {
   if (!store.url) return null;
